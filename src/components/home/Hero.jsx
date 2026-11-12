@@ -80,7 +80,7 @@ export default function Hero() {
         </p>
 
         <h1 className="mt-4 font-display text-[2.6rem] font-extrabold uppercase leading-[0.95] sm:text-6xl lg:text-7xl">
-          Giving you a<br /> fighting chance
+          Giving you a<br /> fighting  chance
         </h1>
 
         <div>

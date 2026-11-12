@@ -1,9 +1,9 @@
 import { createElement } from "react";
 import socile from "@/assets/laptop.png";
-import cup from "@/assets/cup.png";
+import cup from "@/assets/3d.png";
 import gd from "@/assets/GD.png";
-import node from "@/assets/node.png";
-import r3 from "@/assets/r3.png";
+import node from "@/assets/ads.png";
+import r3 from "@/assets/seo.png";
 import suzan from "@/assets/branding.png";
 import logo from "@/assets/URARTs.png";
 import { image } from "framer-motion/client";
@@ -190,20 +190,20 @@ export const SERVICES = [
     ],
   },
   {
-    slug: "social-media",
-    name: "Social Media Marketing",
-    short: "Content and community that build a real following.",
+    slug: "3D Modeling",
+    name: "3D Modeling & Animation",
+    short: "Bring your ideas to life with 3D visuals and motion.",
     im:CupIcon,
     Icon: Share2,
     pitch:
-      "Strategy, content and community management that keep your brand in the feed and on people's minds.",
+      "From product renders to animated explainer videos, we create 3D content that captivates and informs.",
     included: [
-      "Social strategy and content calendar",
-      "Graphic and short-form video content",
-      "Copywriting and hashtag research",
-      "Scheduling and publishing",
-      "Community management and replies",
-      "Monthly performance reporting",
+      "3D modeling of products or concepts",
+      "Texturing and lighting for realistic visuals",
+      "Animation and motion graphics",
+      "Rendering for web, video or print",
+      "Interactive 3D experiences",
+      "High-quality output suitable for marketing and presentations",
     ],
     approach: [
       { title: "Strategy", text: "We define the platforms, tone and themes that fit your brand." },
