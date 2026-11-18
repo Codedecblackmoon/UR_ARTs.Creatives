@@ -25,7 +25,7 @@ export default function ServiceDetail() {
 
   return (
     <>
-      <PageHero eyebrow="Service" title={service.name} subtitle={service.pitch} />
+      <PageHero eyebrow="Service" title={service.name} subtitle={service.pitch} image={service.im} />
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
