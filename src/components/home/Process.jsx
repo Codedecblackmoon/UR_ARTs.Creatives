@@ -5,6 +5,15 @@ import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ImageIcon } from "lucide-react";
 
+import image1 from "../../assets/01.png"
+import image2 from "../../assets/02.png"
+import image3 from "../../assets/03.png"
+import image4 from "../../assets/04.png"
+import image5 from "../../assets/05.png"
+import image6 from "../../assets/06.png"
+import image7 from "../../assets/07.png"
+
+
 /* -------------------------------------------------------------------------- */
 /*  IMAGES — replace `src: ""` with your imported images                       */
 /*                                                                            */
@@ -20,18 +29,19 @@ const COLUMNS = [
     direction: "up",
     duration: 40,
     tiles: [
-      { src: "", alt: "", ratio: "aspect-[320/270]" },
-      { src: "", alt: "", ratio: "aspect-[320/270]" },
-      { src: "", alt: "", ratio: "aspect-[320/270]" },
+      { src: image1, alt: "Image 1", ratio: "aspect-[540/540]" },
+      { src: image2, alt: "Image 2", ratio: "aspect-[540/540]" },
+      { src: image3, alt: "Image 3", ratio: "aspect-[540/540]" },
+      { src: image7, alt: "Image 7", ratio: "aspect-[540/675]" },
     ],
   },
   {
     direction: "down",
     duration: 48,
     tiles: [
-      { src: "", alt: "", ratio: "aspect-[4/3]" },
-      { src: "", alt: "", ratio: "aspect-[16/10]" },
-      { src: "", alt: "", ratio: "aspect-[4/3]" },
+      { src: image4, alt: "Image 4", ratio: "aspect-[540/540]" },
+      { src: image5, alt: "Image 5", ratio: "aspect-[540/540]" },
+      { src: image6, alt: "Image 6", ratio: "aspect-[540/675]" },
     ],
   },
 ];

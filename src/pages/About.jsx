@@ -40,24 +40,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-        <h2 className="font-display text-3xl font-extrabold uppercase">Meet the team</h2>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {ABOUT.team.map((member) => (
-            <div
-              key={member.name}
-              className="rounded-2xl border-2 border-foreground bg-card p-6 text-center shadow-[6px_6px_0_0_hsl(var(--foreground))]"
-            >
-              <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-primary font-display text-2xl font-extrabold text-primary-foreground">
-                {member.initials}
-              </span>
-              <h3 className="mt-5 font-display text-lg font-bold">{member.name}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{member.role}</p>
-            </div>
-          ))}
-        </div>
-      </section> */}
-
       <Process />
     </>
   );

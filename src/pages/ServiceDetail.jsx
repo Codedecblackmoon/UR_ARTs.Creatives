@@ -1,13 +1,20 @@
 import { useParams, Link } from "react-router-dom";
 import { Check, ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/shared/PageHero";
-import CTABand from "@/components/shared/CTABand";
+import Process2 from "@/components/home/Process2";
 import FaqAccordion from "@/components/shared/FaqAccordion";
+import ServiceMosaicGallery from "@/components/services/ServiceMosaicGallery";
 import { SERVICES, WORK } from "@/lib/siteData";
 
 export default function ServiceDetail() {
   const { slug } = useParams();
-  const service = SERVICES.find((s) => s.slug === slug);
+  const decodedSlug = decodeURIComponent(slug || "");
+  const service = SERVICES.find(
+    (s) =>
+      s.slug === slug ||
+      s.slug.toLowerCase() === decodedSlug.toLowerCase() ||
+      s.slug.toLowerCase().replace(/\s+/g, "-") === decodedSlug.toLowerCase()
+  );
 
   if (!service) {
     return (
@@ -22,6 +29,11 @@ export default function ServiceDetail() {
 
   const Icon = service.Icon;
   const related = WORK.slice(0, 3);
+  const isMosaicService =
+    service.slug === "graphic-design" ||
+    service.slug === "3D Modeling" ||
+    service.slug.toLowerCase().includes("graphic") ||
+    service.slug.toLowerCase().includes("3d");
 
   return (
     <>
@@ -76,27 +88,43 @@ export default function ServiceDetail() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-        <h2 className="font-display text-3xl font-extrabold uppercase">Related work</h2>
-        <div className="mt-10 grid gap-6 sm:grid-cols-3">
-          {related.map((project) => (
-            <Link
-              key={project.slug}
-              to={`/work/${project.slug}`}
-              className="group block overflow-hidden rounded-2xl border-2 border-foreground bg-card"
-            >
-              <img
-                src={project.image}
-                alt={project.title}
-                loading="lazy"
-                className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="p-5">
-                <h3 className="font-display text-lg font-bold">{project.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{project.category}</p>
-              </div>
-            </Link>
-          ))}
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div>
+            <h2 className="font-display text-3xl font-extrabold uppercase">Related work</h2>
+            {isMosaicService && (
+              <p className="mt-2 text-sm text-muted-foreground">
+                Click any piece to preview in full view.
+              </p>
+            )}
+          </div>
         </div>
+
+        {isMosaicService ? (
+          <div className="mt-8">
+            <ServiceMosaicGallery slug={service.slug} />
+          </div>
+        ) : (
+          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+            {related.map((project) => (
+              <Link
+                key={project.slug}
+                to={`/work/${project.slug}`}
+                className="group block overflow-hidden rounded-2xl border-2 border-foreground bg-card"
+              >
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  loading="lazy"
+                  className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="p-5">
+                  <h3 className="font-display text-lg font-bold">{project.title}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{project.category}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="bg-background pb-20 lg:pb-24">
@@ -108,7 +136,7 @@ export default function ServiceDetail() {
         </div>
       </section>
 
-      <CTABand />
+      <Process2 />
     </>
   );
 }

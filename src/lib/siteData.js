@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import socile from "@/assets/laptop.png";
 import cup from "@/assets/3d.png";
-import gd from "@/assets/GD.png";
+import gd from "@/assets/GD.webp";
 import node from "@/assets/ads.png";
 import r3 from "@/assets/seo.png";
 import suzan from "@/assets/branding.png";
@@ -30,9 +30,9 @@ export const LOGO_URL = lo
   
 
 export const CONTACT = {
-  email: "hello@urarts.co.za",
-  phone: "+27 00 000 0000",
-  whatsapp: "27000000000",
+  email: "gl.arts74@gmail.com",
+  phone: "+27 81 589 2060",
+  whatsapp: "27815892060",
   location: "Johannesburg, South Africa",
 };
 
