@@ -1,7 +1,13 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+
+const DETERMINISTIC_TILTS = [-7, 5, -4, 8, -6, 3];
 
 /* -------------------------------------------------------------------------- */
 /*  STYLE — edit these classes to restyle the showcase                         */
@@ -26,7 +32,7 @@ function HaloButton({ children, to, onClick, className = "" }) {
     </span>
   );
   return to ? (
-    <Link to={to} className={outer}>
+    <Link href={to} className={outer}>
       {inner}
     </Link>
   ) : (
@@ -43,16 +49,13 @@ function HaloButton({ children, to, onClick, className = "" }) {
 /*    autoplay         — auto-advance every 5s (default false)                 */
 /*    imageAspectRatio — width / height of the image stack (default 1.37)      */
 /* -------------------------------------------------------------------------- */
+/** @param {{ projects?: Array<any>; autoplay?: boolean; imageAspectRatio?: number }} props */
 export default function WorkShowcase({ projects = [], autoplay = false, imageAspectRatio = 1.37 }) {
   const [active, setActive] = useState(0);
-  const navigate = useNavigate();
+  const router = useRouter();
   const count = projects.length;
 
-  // Fixed random tilt per card (computed once, so cards don't jitter on re-render)
-  const rotations = useMemo(
-    () => projects.map(() => Math.floor(Math.random() * 21) - 10),
-    [count] // eslint-disable-line react-hooks/exhaustive-deps
-  );
+  const rotations = projects.map((_, i) => DETERMINISTIC_TILTS[i % DETERMINISTIC_TILTS.length]);
 
   const next = () => setActive((i) => (i + 1) % count);
   const prev = () => setActive((i) => (i - 1 + count) % count);
@@ -89,18 +92,19 @@ export default function WorkShowcase({ projects = [], autoplay = false, imageAsp
                   transition={{ duration: 0.4, ease: "easeInOut" }}
                   className="absolute inset-0 origin-bottom cursor-pointer"
                   // active card opens the case study, other cards come to the front
-                  onClick={() => (on ? navigate(`/work/${project.slug}`) : setActive(index))}
+                  onClick={() => (on ? router.push(`/work/${project.slug}`) : setActive(index))}
                 >
                   <div
                     className={`h-full w-full p-px transition-colors duration-300 ${STYLE.outerRounding} ${STYLE.outline}`}
                   >
-                    <div className={`h-full w-full overflow-hidden ${STYLE.innerRounding}`}>
-                      <img
+                    <div className={`relative h-full w-full overflow-hidden ${STYLE.innerRounding}`}>
+                      <Image
                         src={project.image}
                         alt={project.title}
-                        loading="lazy"
+                        fill
+                        sizes="(max-width: 1024px) 92vw, 560px"
                         draggable={false}
-                        className="h-full w-full object-cover object-center"
+                        className="object-cover object-center"
                       />
                     </div>
                   </div>
@@ -143,16 +147,18 @@ export default function WorkShowcase({ projects = [], autoplay = false, imageAsp
           </motion.div>
 
           <div className="flex flex-wrap gap-4 pt-10 lg:pt-8">
-            <Link
+            <button
+                type="button"
                 onClick={prev}
                 className=" w-[140px] flex items-center justify-center  gap-2 rounded-full border-2 border-foreground px-6 py-3 text-sm font-semibold transition-colors hover:bg-foreground hover:text-white"
                 > <ArrowLeft className="h-4 w-4" /> Previous
-            </Link>
-            <Link
+            </button>
+            <button
+                type="button"
                 onClick={next}
                 className=" w-[140px] flex items-center justify-center gap-2 rounded-full border-2 border-foreground px-6 py-3 text-sm font-semibold transition-colors hover:bg-foreground hover:text-white"
                 > <ArrowRight className="h-4 w-4" /> Next
-            </Link>
+            </button>
             
             <HaloButton to={`/work/${current.slug}`} className="min-w-[180px] flex-1  pl-6">
               View case study <ArrowUpRight className="h-4 w-4" />

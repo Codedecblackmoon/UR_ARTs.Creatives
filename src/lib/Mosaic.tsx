@@ -1,9 +1,12 @@
+"use client";
+
 import { useMemo, useState } from "react";
+import Image, { type StaticImageData } from "next/image";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import "@/m/styles.css";
 
 export type MosaicImage = {
-  src: string;
+  src: string | StaticImageData;
   width: number;
   height: number;
   alt: string;
@@ -41,16 +44,25 @@ export function Mosaic({ images, baseColumnWidth = 320, rowHeight = 8, gap = 16 
   return (
     <>
       <div className="mosaic">
-        {items.map((img, i) => (
-          <figure
-            key={`${img.src}-${i}`}
-            className="mosaic-item group cursor-zoom-in"
-            style={{ ["--span" as string]: img.span }}
-            onClick={() => setActiveIndex(i)}
-          >
-            <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" />
-          </figure>
-        ))}
+        {items.map((img, i) => {
+          const keySrc = typeof img.src === "string" ? img.src : img.src.src;
+          return (
+            <figure
+              key={`${keySrc}-${i}`}
+              className="mosaic-item group cursor-zoom-in"
+              style={{ ["--span" as string]: img.span }}
+              onClick={() => setActiveIndex(i)}
+            >
+              <Image
+                src={img.src}
+                alt={img.alt}
+                width={img.width}
+                height={img.height}
+                sizes="(max-width: 640px) 50vw, (max-width: 900px) 33vw, (max-width: 1280px) 25vw, 20vw"
+              />
+            </figure>
+          );
+        })}
       </div>
 
       <Dialog open={active !== null} onOpenChange={(open) => !open && setActiveIndex(null)}>
@@ -61,9 +73,12 @@ export function Mosaic({ images, baseColumnWidth = 320, rowHeight = 8, gap = 16 
           <DialogTitle className="sr-only">{active?.alt ?? "Image"}</DialogTitle>
           <DialogDescription className="sr-only">Expanded gallery image</DialogDescription>
           {active && (
-            <img
+            <Image
               src={active.src}
               alt={active.alt}
+              width={active.width}
+              height={active.height}
+              sizes="95vw"
               className="block object-contain rounded-lg shadow-2xl animate-scale-in"
               style={{ maxWidth: "95vw", maxHeight: "95vh", width: "auto", height: "auto" }}
             />

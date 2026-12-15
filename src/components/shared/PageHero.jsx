@@ -1,4 +1,23 @@
-export default function PageHero({ eyebrow, title, subtitle, image, ima = image }) {
+import Image from "next/image";
+
+/**
+ * @param {{
+ *   eyebrow?: string;
+ *   title: string;
+ *   subtitle?: string;
+ *   image?: any;
+ *   ima?: any;
+ *   imageAlt?: string;
+ * }} props
+ */
+export default function PageHero({
+  eyebrow = undefined,
+  title,
+  subtitle = undefined,
+  image = undefined,
+  ima = image,
+  imageAlt = "",
+}) {
   const Art = image ?? ima;
 
   return (
@@ -27,8 +46,10 @@ export default function PageHero({ eyebrow, title, subtitle, image, ima = image 
             {typeof Art === "function" ? (
               <Art className="h-full w-full object-contain" draggable={false} />
             ) : typeof Art === "string" ? (
-              <img src={Art} alt="" className="h-full w-full object-contain" draggable={false} />
-            ) : null}
+              <Image src={Art} alt={imageAlt} fill sizes="(max-width: 640px) 36vw, 26vw" className="object-contain" draggable={false} priority />
+            ) : (
+              <Image src={Art} alt={imageAlt} sizes="(max-width: 640px) 36vw, 26vw" className="h-full w-full object-contain" draggable={false} priority />
+            )}
           </div>
         )}
       </div>

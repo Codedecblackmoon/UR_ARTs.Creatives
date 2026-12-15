@@ -1,4 +1,3 @@
-import { createElement } from "react";
 import socile from "@/assets/laptop.png";
 import cup from "@/assets/3d.png";
 import gd from "@/assets/GD.webp";
@@ -6,27 +5,8 @@ import node from "@/assets/ads.png";
 import r3 from "@/assets/seo.png";
 import suzan from "@/assets/branding.png";
 import logo from "@/assets/URARTs.png";
-import { image } from "framer-motion/client";
-import { Globe, Fingerprint, Search, Target, PenTool, Share2 } from "lucide-react";
 
-
-// Turns an image file into a component that behaves like a lucide icon,
-// so <Icon className="w-6 h-6" /> works for both icons and images.
-const imgIcon = (src, alt = "") => {
-  const ImageIcon = (props) =>
-    createElement("img", { src, alt, className: "object-contain", ...props });
-  return ImageIcon;
-};
-
-const SocialIcon = imgIcon(socile, "Social media");
-const CupIcon = imgIcon(cup, "Cup");
-const GDIcon = imgIcon(gd, "GD");
-const NodeIcon = imgIcon(node, "Node");
-const R3Icon = imgIcon(r3, "R3");
-const SuzanIcon = imgIcon(suzan, "Suzan");
-const lo = imgIcon(logo, "URARTs Logo");
-
-export const LOGO_URL = lo
+export const LOGO_URL = logo;
   
 
 export const CONTACT = {
@@ -52,8 +32,8 @@ export const SERVICES = [
     slug: "web-design",
     name: "Web Design & Development",
     short: "Fast, striking websites — built, hosted and maintained for you.",
-    im: SocialIcon,
-    Icon: Globe,
+    im: socile,
+    imAlt: "Web Design & Development",
     pitch:
       "Websites that look sharp, load fast and turn visitors into customers — designed, built, hosted and maintained by us.",
     included: [
@@ -81,8 +61,8 @@ export const SERVICES = [
     slug: "branding",
     name: "Branding",
     short: "Identities with a voice loud enough to be remembered.",
-    im : SuzanIcon,
-    Icon: Fingerprint,
+    im: suzan,
+    imAlt: "Branding",
     pitch:
       "A brand is more than a logo. We build the name, look, voice and rules that make you instantly recognisable.",
     included: [
@@ -109,8 +89,8 @@ export const SERVICES = [
     slug: "seo",
     name: "SEO",
     short: "Get found on Google — and stay at the top.",
-    im: R3Icon,
-    Icon: Search,
+    im: r3,
+    imAlt: "SEO",
     pitch:
       "Technical fixes, keyword strategy and content that move you up the rankings — and keep you there.",
     included: [
@@ -136,9 +116,9 @@ export const SERVICES = [
   {
     slug: "paid-ads",
     name: "Paid Ads",
-    im:NodeIcon,
+    im: node,
+    imAlt: "Paid Ads",
     short: "Google & Facebook campaigns that earn their budget back.",
-    Icon: Target,
     pitch:
       "Targeted Google and Facebook campaigns built to bring in leads and sales — measured down to the last rand.",
     included: [
@@ -165,8 +145,8 @@ export const SERVICES = [
     slug: "graphic-design",
     name: "Graphic Design",
     short: "Scroll-stopping visuals for print and screen.",
-    im:GDIcon,
-    Icon: PenTool,
+    im: gd,
+    imAlt: "Graphic Design",
     pitch:
       "From social posts to packaging, we design the visuals that carry your message with style and clarity.",
     included: [
@@ -193,8 +173,8 @@ export const SERVICES = [
     slug: "3D Modeling",
     name: "3D Modeling & Animation",
     short: "Bring your ideas to life with 3D visuals and motion.",
-    im:CupIcon,
-    Icon: Share2,
+    im: cup,
+    imAlt: "3D Modeling & Animation",
     pitch:
       "From product renders to animated explainer videos, we create 3D content that captivates and informs.",
     included: [

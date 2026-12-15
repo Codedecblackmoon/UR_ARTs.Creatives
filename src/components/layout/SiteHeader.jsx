@@ -1,15 +1,19 @@
+"use client";
+
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { Image } from "@/components/ui/image";
 import { NAV_LINKS } from "@/lib/siteData";
 import LOGO_URL from "@/assets/URARTs.png";
 
 // overHero = true on pages that start with a full-bleed hero (header floats transparent on top of it)
-export default function SiteHeader({ overHero = false }) {
+export default function SiteHeader({ overHero: overHeroProp = undefined }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { pathname } = useLocation();
+  const pathname = usePathname();
+  const overHero = overHeroProp ?? pathname === "/";
 
   useEffect(() => {
     const onScroll = () => {
@@ -35,12 +39,13 @@ export default function SiteHeader({ overHero = false }) {
         solid ? "bg-foreground/70 backdrop-blur-md shadow-lg" : "bg-transparent "
       }`}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
-        <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-3">
+        <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-3">
           <Image
             src={LOGO_URL}
             alt="UR Arts logo"
-            className="h-10 w-10 rounded-lg lg:h-12 lg:w-12"
-            fittingType="fit"
+            sizes="(max-width: 1024px) 40px, 48px"
+            className="h-10 w-10 rounded-lg object-contain lg:h-12 lg:w-12"
+            priority
           />
           {/* <span className="font-display text-lg font-extrabold uppercase leading-none tracking-tight lg:text-xl">
             UR Arts
@@ -51,7 +56,7 @@ export default function SiteHeader({ overHero = false }) {
           {NAV_LINKS.map((link) => (
             <Link
               key={link.to}
-              to={link.to}
+              href={link.to}
               className={`text-sm font-medium transition-colors ${
                 solid
                   ? `hover:text-primary ${pathname === link.to ? "text-primary" : "text-white/85"}`
@@ -65,7 +70,7 @@ export default function SiteHeader({ overHero = false }) {
 
         <div className="flex items-center gap-3">
           <Link
-            to="/contact"
+            href="/contact"
             className={`hidden rounded-full px-5 py-2.5 text-sm font-semibold transition-all hover:scale-105 sm:inline-flex ${
               solid ? "bg-primary text-primary-foreground" : "bg-white text-foreground"
             }`}
@@ -88,7 +93,7 @@ export default function SiteHeader({ overHero = false }) {
           {NAV_LINKS.map((link) => (
             <Link
               key={link.to}
-              to={link.to}
+              href={link.to}
               onClick={() => setOpen(false)}
               className="block border-b border-white/5 py-3 font-display text-lg font-bold uppercase text-white/90 hover:text-primary"
             >
@@ -96,7 +101,7 @@ export default function SiteHeader({ overHero = false }) {
             </Link>
           ))}
           <Link
-            to="/contact"
+            href="/contact"
             onClick={() => setOpen(false)}
             className="mt-4 block rounded-full bg-primary px-5 py-3 text-center font-semibold text-primary-foreground"
           >

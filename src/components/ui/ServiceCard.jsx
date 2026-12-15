@@ -1,6 +1,10 @@
+"use client";
+
 import { useLayoutEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { ServiceIcon } from "@/lib/serviceIcons";
 
 /* -------------------------------------------------------------------------- */
 /*  COLORS — edit these to change the look of each card                        */
@@ -104,8 +108,7 @@ function buildPath(w, h, d = 0) {
 
 export default function ServiceCard({ service, index = 0 }) {
   const theme = resolveTheme(service, index);
-  const Icon = service.Icon;
-  // Overlay image: `im` in siteData.js (an imgIcon(...) component or an image URL string)
+  // Overlay image: `im` in siteData.js (a static image import, component, or URL string)
   const Art = service.im ?? service.cardImage;
 
   // Measure the card so the clip-path always matches its real size
@@ -130,7 +133,7 @@ export default function ServiceCard({ service, index = 0 }) {
 
   return (
     <Link
-      to={`/services/${service.slug}`}
+      href={`/services/${encodeURIComponent(service.slug)}`}
       className="group relative block transition-all duration-300 ease-out motion-reduce:transition-none hover:-translate-y-2 hover:drop-shadow-[0_22px_16px_rgba(0,0,0,0.30)] focus-visible:-translate-y-2 focus-visible:drop-shadow-[0_22px_16px_rgba(0,0,0,0.30)]"
     >
       {/* Measured box: everything that makes up the card shape lives in here */}
@@ -186,7 +189,7 @@ export default function ServiceCard({ service, index = 0 }) {
             border: `${BORDER}px solid ${theme.outline}`,
           }}
         >
-          <Icon className="h-5 w-5 object-contain" />
+          <ServiceIcon slug={service.slug} className="h-5 w-5 object-contain" />
         </span>
       </div>
 
@@ -196,7 +199,22 @@ export default function ServiceCard({ service, index = 0 }) {
         {typeof Art === "function" ? (
           <Art className="h-full w-full object-contain" draggable={false} />
         ) : typeof Art === "string" && Art ? (
-          <img src={Art} alt="" className="h-full w-full object-contain" draggable={false} />
+          <Image
+            src={Art}
+            alt={service.imAlt || service.name}
+            fill
+            sizes="(max-width: 1024px) 46vw, 240px"
+            className="object-contain"
+            draggable={false}
+          />
+        ) : Art ? (
+          <Image
+            src={Art}
+            alt={service.imAlt || service.name}
+            sizes="(max-width: 1024px) 46vw, 240px"
+            className="h-full w-full object-contain"
+            draggable={false}
+          />
         ) : (
           <div className="grid h-full w-full place-items-center rounded-2xl border-2 border-dashed border-black/50 bg-black/10 text-xs font-semibold uppercase tracking-widest text-black/60 backdrop-blur-[1px]">
             Image

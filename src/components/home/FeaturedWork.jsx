@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import WorkShowcase from "@/components/ui/WorkShowcase";
 import { ArrowUpRight } from "lucide-react";
 import { WORK } from "@/lib/siteData";
@@ -17,7 +17,7 @@ export default function FeaturedWork() {
             </h2>
           </div>
           <Link
-            to="/work"
+            href="/work"
             className="inline-flex items-center gap-2 rounded-full border-2 border-foreground px-6 py-3 text-sm font-semibold transition-colors hover:bg-foreground hover:text-white"
           >
             View all work <ArrowUpRight className="h-4 w-4" />

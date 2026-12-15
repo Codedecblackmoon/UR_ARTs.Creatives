@@ -1,8 +1,8 @@
+"use client";
+
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Mouse } from "lucide-react";
-import { Image } from "@/components/ui/image";
+import Image from "next/image";
+import { Mouse } from "lucide-react";
 import { SERVICES } from "@/lib/siteData";
 import serviceImage from "@/assets/Dripping3.png"; // <-- change to your circle SVG file name
 
@@ -18,7 +18,6 @@ export default function Hero() {
   }, [paused]);
 
   const active = SERVICES[index];
-  const ActiveIcon = active.im;
 
   const handleTouchEnd = (e) => {
     if (touchStart === null) return;
@@ -84,7 +83,7 @@ export default function Hero() {
         </h1>
 
         <div>
-          <img src={serviceImage} alt={active.name} className=" pointer-events-none left-1/3 top-1/2 w-[min(92vw,16rem)] max-w-none z-0 -translate-y-1/4 select-none object-contain" />
+          <Image src={serviceImage} alt={active.name} priority sizes="(max-width: 640px) 92vw, 256px" className=" pointer-events-none left-1/3 top-1/2 w-[min(92vw,16rem)] max-w-none z-0 -translate-y-1/4 select-none object-contain" />
         </div>
 
         {/* <div

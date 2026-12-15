@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { Mosaic, type MosaicImage } from "@/lib/Mosaic";
 
@@ -63,7 +65,7 @@ function Projects() {
             img.onload = () =>
               resolve({ src, alt, width: img.naturalWidth, height: img.naturalHeight });
             img.onerror = () => resolve({ src, alt, width: 800, height: 800 });
-            img.src = src;
+            img.src = src.src;
           }),
       ),
     ).then((loaded) => {

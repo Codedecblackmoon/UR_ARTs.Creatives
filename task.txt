@@ -1,0 +1,233 @@
+TASK: Migrate UR ARTs Creatives from React + Vite to Next.js App Router
+
+You are acting as a senior Next.js architect and migration engineer.
+
+Your task is to migrate my existing UR ARTs Creatives website from React + Vite to Next.js App Router, introducing Server-Side Rendering (SSR), React Server Components (RSC), SEO improvements, performance optimizations, and improved social media sharing metadata.
+
+## 1. CRITICAL: PRESERVE THE EXISTING PROJECT
+
+This is an architectural migration, NOT a redesign or rebuild.
+
+**You MUST NOT:**
+- Change the existing UI design, layout, styling, colors, typography, spacing, animations or responsiveness.
+- Change existing text, content, images, icons, branding or assets.
+- Remove, rename or unnecessarily restructure existing components.
+- Remove existing features, functionality, integrations or interactions.
+- Replace existing libraries or dependencies without a demonstrated technical necessity.
+- Introduce new design systems or UI frameworks.
+- Change the website's visual appearance.
+- Rewrite working business logic unnecessarily.
+
+The finished website must look and behave exactly like the current production website.
+
+If a component works correctly in the current Vite application, preserve its implementation wherever possible.
+
+## 2. BEFORE MAKING CHANGES
+
+First, thoroughly inspect the existing project.
+
+Examine:
+- package.json and installed dependencies.
+- Existing Vite configuration.
+- Project folder structure.
+- All React components and pages.
+- Routing configuration.
+- Global CSS and Tailwind configuration.
+- Asset imports and public assets.
+- Environment variables.
+- API integrations.
+- Forms and interactive functionality.
+- Existing SEO metadata.
+- Current build and deployment configuration.
+
+Create a migration plan before modifying files.
+
+Identify dependencies and components that require client-side rendering.
+
+Do not start changing files until you understand how the existing application works.
+
+## 3. MIGRATE TO NEXT.JS APP ROUTER
+
+Migrate the existing application to a stable Next.js App Router architecture using TypeScript.
+
+Requirements:
+
+- Introduce the Next.js App Router.
+- Create the appropriate app directory.
+- Implement app/layout.tsx.
+- Implement app/page.tsx.
+- Recreate existing routes without changing their URLs.
+- Preserve existing navigation behavior.
+- Preserve all existing page content.
+- Configure public assets correctly.
+- Preserve TypeScript configuration.
+- Preserve existing styling and Tailwind functionality.
+- Maintain existing component aliases and imports where practical.
+
+Use React Server Components by default.
+
+Only introduce "use client" where genuinely necessary, such as:
+- useState.
+- useEffect.
+- Browser APIs.
+- Event handlers.
+- Interactive components.
+- Client-side libraries.
+
+Keep client components as small and isolated as possible.
+
+Do not convert the entire application into one large client component.
+
+## 4. SEO OPTIMIZATION
+
+Implement Next.js metadata using the Metadata API.
+
+Configure:
+
+- Website title.
+- Default page title.
+- Page-specific titles.
+- Meta descriptions.
+- Canonical URLs.
+- Open Graph metadata.
+- Twitter/X card metadata.
+- Robots metadata.
+- Sitemap.
+- robots.txt.
+- Appropriate semantic HTML.
+
+Use the existing website content when generating descriptions.
+
+Primary website:
+https://urarts.co.za
+
+Do not invent business information, contact details, addresses or services.
+
+## 5. PERFORMANCE OPTIMIZATION
+
+Improve performance without changing the visual appearance.
+
+Implement where appropriate:
+
+- Next.js Image optimization.
+- Proper image sizing.
+- Lazy loading for non-critical images.
+- Optimized font loading.
+- Code splitting.
+- Dynamic imports for heavy client-side components where beneficial.
+- Server-side rendering for appropriate pages.
+- Static generation for pages that do not require dynamic server data.
+- Minimize unnecessary JavaScript sent to the browser.
+- Avoid unnecessary client-side hydration.
+- Preserve existing animations and transitions.
+
+Do not optimize by removing visual elements or functionality.
+
+## 6. SOCIAL MEDIA SHARING
+
+Configure Open Graph and Twitter/X metadata.
+
+Use existing branding and assets.
+
+Ensure shared website links display:
+- Correct website title.
+- Appropriate description.
+- Existing brand imagery.
+- Correct canonical URL.
+
+Use an appropriate existing image for social sharing. Do not create a new brand identity or replace existing artwork.
+
+## 7. FUNCTIONALITY AND COMPATIBILITY
+
+Every existing feature must continue working.
+
+Pay special attention to:
+
+- Navigation menus.
+- Mobile navigation.
+- Buttons and links.
+- Forms.
+- Animations.
+- Image galleries.
+- Interactive sections.
+- External integrations.
+- Existing API calls.
+- Responsive layouts.
+
+Check browser-dependent functionality before deciding whether components need to be client components.
+
+Preserve all existing environment variable names and integrations.
+
+## 8. VERCEL DEPLOYMENT
+
+The current website is deployed on Vercel at:
+
+https://urarts.co.za
+
+Prepare the project for Next.js deployment.
+
+- Configure the correct Next.js build scripts.
+- Ensure Vercel detects the Next.js framework.
+- Remove obsolete Vite deployment settings only when safe.
+- Preserve the existing domain configuration.
+- Preserve environment variable requirements.
+- Verify the production build.
+- Ensure existing routes work directly when accessed.
+- Ensure static assets resolve correctly.
+
+Do not change DNS records, domain settings or production deployment configuration without my explicit permission.
+
+## 9. TESTING AND VALIDATION
+
+Before declaring the migration complete:
+
+1. Run TypeScript checks.
+2. Run the production build.
+3. Resolve all migration-related errors.
+4. Check all existing routes.
+5. Verify images and assets.
+6. Verify navigation.
+7. Verify interactive components.
+8. Check responsive layouts.
+9. Inspect browser console errors.
+10. Verify metadata and social sharing tags.
+11. Confirm that server-rendered HTML contains meaningful page content rather than only an empty React root.
+12. Confirm the website can deploy successfully to Vercel.
+
+Compare the migrated website against the existing production website.
+
+The visual appearance and functionality must remain unchanged.
+
+## 10. CHANGE MANAGEMENT
+
+Work incrementally.
+
+- Do not delete existing files until their replacements are verified.
+- Do not overwrite existing configuration without understanding its purpose.
+- Do not remove dependencies until you establish they are no longer needed.
+- Keep a record of modified, created and removed files.
+- If an operation could cause data loss, stop and request permission.
+- Do not deploy to production automatically.
+- If something cannot be migrated safely, explain the issue instead of implementing a workaround that changes existing behavior.
+
+## 11. FINAL REPORT
+
+When finished, provide:
+
+1. Summary of the migration.
+2. New project structure.
+3. Files created.
+4. Files modified.
+5. Dependencies added or removed.
+6. SEO improvements implemented.
+7. Performance improvements implemented.
+8. Components remaining client-side and why.
+9. Build and TypeScript test results.
+10. Any outstanding issues.
+11. Instructions for deploying to Vercel.
+
+FINAL REQUIREMENT:
+
+The goal is to modernize the underlying architecture of UR ARTs Creatives while preserving the existing website exactly as it is visually and functionally.
+
+Do not sacrifice existing functionality or design for architectural improvements.

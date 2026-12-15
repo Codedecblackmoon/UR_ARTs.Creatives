@@ -17,12 +17,17 @@
 //   );
 // }
 
+"use client";
+
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { CONTACT } from "@/lib/siteData";
 
 // overHero = true on pages that start with a full-bleed hero (button floats transparent on top of it)
-export default function WhatsAppButton({ overHero = false }) {
+export default function WhatsAppButton({ overHero: overHeroProp = undefined }) {
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const overHero = overHeroProp ?? pathname === "/";
 
   useEffect(() => {
     // The button sits at the bottom of the screen, so it reaches the content below the hero

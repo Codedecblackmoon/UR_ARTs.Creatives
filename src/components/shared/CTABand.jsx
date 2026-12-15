@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 export default function CTABand({
@@ -15,7 +15,7 @@ export default function CTABand({
         </h2>
         <p className="mt-5 max-w-xl text-white/85">{text}</p>
         <Link
-          to={to}
+          href={to}
           className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 font-semibold text-foreground transition-transform hover:scale-105"
         >
           {buttonLabel} <ArrowRight className="h-5 w-5" />

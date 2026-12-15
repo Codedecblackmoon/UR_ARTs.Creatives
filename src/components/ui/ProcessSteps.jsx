@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 
 /* -------------------------------------------------------------------------- */
@@ -90,6 +92,7 @@ function StepCard({ item, index }) {
 /* -------------------------------------------------------------------------- */
 /*  ProcessSteps — pass the PROCESS array from siteData.js                      */
 /* -------------------------------------------------------------------------- */
+/** @param {{ steps?: Array<{ step: string; title: string; text: string; theme?: string }>; className?: string }} props */
 export default function ProcessSteps({ steps = [], className = "" }) {
   const count = steps.length;
   if (!count) return null;

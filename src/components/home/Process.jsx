@@ -1,17 +1,17 @@
 import { PROCESS } from "@/lib/siteData";
 import ProcessSteps from "@/components/ui/ProcessSteps";
+import ScrollingColumns from "@/components/shared/ScrollingColumns";
 
-import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ImageIcon } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-import image1 from "../../assets/01.png"
-import image2 from "../../assets/02.png"
-import image3 from "../../assets/03.png"
-import image4 from "../../assets/04.png"
-import image5 from "../../assets/05.png"
-import image6 from "../../assets/06.png"
-import image7 from "../../assets/07.png"
+import image1 from "../../assets/01.png";
+import image2 from "../../assets/02.png";
+import image3 from "../../assets/03.png";
+import image4 from "../../assets/04.png";
+import image5 from "../../assets/05.png";
+import image6 from "../../assets/06.png";
+import image7 from "../../assets/07.png";
 
 
 /* -------------------------------------------------------------------------- */
@@ -49,49 +49,6 @@ const COLUMNS = [
 const ANIMATE = true; // set to false for a static (non-scrolling) image grid
 const EYEBROW = "Let's work together";
 
-function Tile({ src, alt, ratio }) {
-  return (
-    <div className={`w-full overflow-hidden rounded-2xl ${ratio}`}>
-      {typeof src === "string" && src ? (
-        <img src={src} alt={alt} loading="lazy" draggable={false} className="h-full w-full object-cover" />
-      ) : (
-        <div className="grid h-full w-full place-items-center border-2 border-dashed border-white/20 bg-white/[0.06] text-white/40">
-          <div className="flex flex-col items-center gap-2">
-            <ImageIcon className="h-8 w-8" />
-            <span className="text-xs font-semibold uppercase tracking-widest">Image</span>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function ScrollColumn({ direction, duration, tiles }) {
-  const reduce = useReducedMotion();
-  const animated = ANIMATE && !reduce;
-
-  // The tile group is rendered twice and the whole stack slides by exactly one group (-50%),
-  // which makes the loop seamless. Each group has pb-5 so the gap at the join matches.
-  const group = (key) => (
-    <div key={key} className="flex flex-col gap-5 pb-5" aria-hidden={key === "b" ? "true" : undefined}>
-      {tiles.map((tile, i) => (
-        <Tile key={i} {...tile} />
-      ))}
-    </div>
-  );
-
-  return (
-    <motion.div
-      className="flex flex-col"
-      animate={animated ? { y: direction === "up" ? ["0%", "-50%"] : ["-50%", "0%"] } : undefined}
-      transition={{ duration, repeat: Infinity, ease: "linear" }}
-    >
-      {group("a")}
-      {group("b")}
-    </motion.div>
-  );
-}
-
 export default function Process() {
   return (
     <section className="bg-foreground py-20 text-white lg:py-28 rounded-t-lg">
@@ -120,11 +77,11 @@ export default function Process() {
               Ready to get started?
             </h2>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/60 lg:text-lg">
-              Tell us where you want to be. We'll build the brand, the website and the campaigns to
+              Tell us where you want to be. We&apos;ll build the brand, the website and the campaigns to
               get you there.
             </p>
             <Link
-              to="/contact"
+              href="/contact"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 font-semibold text-primary-foreground transition-transform hover:scale-105"
             >
               Start a project <ArrowRight className="h-5 w-5" />
@@ -133,11 +90,7 @@ export default function Process() {
 
           {/* ------------------------- Image columns ------------------------- */}
           <div className="relative h-[380px] overflow-hidden lg:h-auto">
-            <div className="absolute inset-0 grid grid-cols-2 gap-5 px-8 sm:px-12 lg:px-0 lg:pr-12">
-              {COLUMNS.map((col, i) => (
-                <ScrollColumn key={i} {...col} />
-              ))}
-            </div>
+            <ScrollingColumns columns={COLUMNS} animate={ANIMATE} />
           </div>
         </div>
       </div>

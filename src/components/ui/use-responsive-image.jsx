@@ -7,10 +7,10 @@ export function useResponsiveImage({ parsed, fittingType, focalPoint, quality, c
   const wrapperRef = React.useRef(null)
   const imgRef = React.useRef(null)
   const size = useSize(wrapperRef)
-  const [loaded, setLoaded] = React.useState(false)
+  const [loadedUrl, setLoadedUrl] = React.useState(null)
+  const loaded = loadedUrl === parsed.baseUrl
 
   React.useImperativeHandle(parentRef, () => imgRef.current)
-  React.useEffect(() => setLoaded(false), [parsed.baseUrl])
   React.useEffect(() => {
     const wrapper = wrapperRef.current
     const replace = (event) => onSourceChange(
@@ -33,7 +33,7 @@ export function useResponsiveImage({ parsed, fittingType, focalPoint, quality, c
   return {
     wrapperRef, imgRef, loaded, options,
     handleLoad: (event) => {
-      setLoaded(true)
+      setLoadedUrl(parsed.baseUrl)
       onLoad?.(event)
     },
   }

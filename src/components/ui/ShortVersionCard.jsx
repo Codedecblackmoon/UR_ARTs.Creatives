@@ -1,3 +1,4 @@
+import Image from "next/image";
 import back from "../../assets/about.png";
 
 const DEFAULT_ITEMS = [
@@ -17,10 +18,11 @@ export default function ShortVersionCard({
       className={`relative flex flex-col items-center justify-center text-primary-foreground ${className}`}
     >
       {/* Background image */}
-      <img
+      <Image
         src={back}
         alt=""
         aria-hidden="true"
+        sizes="(max-width: 1024px) 100vw, 40vw"
         className="pointer-events-none absolute inset-0 z-10 h-full w-full select-none object-fill drop-shadow-[0_22px_16px_rgba(0,0,0,0.30)]"
       />
 

@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
-import { MessageCircle, Phone, Mail, Shield, MapPin } from 'lucide-react';
-import { Image } from "@/components/ui/image";
+import Link from "next/link";
+import Image from "next/image";
+import { MessageCircle, Phone, Mail, Shield, MapPin } from "lucide-react";
 import { NAV_LINKS, SERVICES, CONTACT } from "@/lib/siteData";
 import LOGO_URL from "@/assets/URARTs.png";
 
@@ -19,8 +19,8 @@ export default function SiteFooter() {
               <Image
                 src={LOGO_URL}
                 alt="UR Arts logo"
-                className="h-12 w-12 rounded-lg"
-                fittingType="fit"
+                sizes="48px"
+                className="h-12 w-12 rounded-lg object-contain"
               />
               <span className="font-display text-xl font-extrabold uppercase text-white">
                 UR Arts
@@ -50,7 +50,7 @@ export default function SiteFooter() {
             <ul className="mt-5 space-y-3 text-sm">
               {SERVICES.map((s) => (
                 <li key={s.slug}>
-                  <Link to={`/services/${s.slug}`} className="transition-colors hover:text-primary">
+                  <Link href={`/services/${encodeURIComponent(s.slug)}`} className="transition-colors hover:text-primary">
                     {s.name}
                   </Link>
                 </li>
@@ -65,13 +65,13 @@ export default function SiteFooter() {
             <ul className="mt-5 space-y-3 text-sm">
               {NAV_LINKS.map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="transition-colors hover:text-primary">
+                  <Link href={l.to} className="transition-colors hover:text-primary">
                     {l.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link to="/blog" className="transition-colors hover:text-primary">
+                <Link href="/blog" className="transition-colors hover:text-primary">
                   Blog
                 </Link>
               </li>
@@ -105,9 +105,9 @@ export default function SiteFooter() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 text-xs sm:flex-row sm:px-6 lg:px-8">
           <p>© {new Date().getFullYear()} UR Arts. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link to="/privacy" className="hover:text-primary">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-primary">Terms of Service</Link>
-            <Link to="/cookies" className="hover:text-primary">Cookie Policy</Link>
+            <Link href="/privacy" className="hover:text-primary">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-primary">Terms of Service</Link>
+            <Link href="/cookies" className="hover:text-primary">Cookie Policy</Link>
           </div>
         </div>
       </div>
