@@ -77,7 +77,7 @@ export default function Process() {
               Ready to get started?
             </h2>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/60 lg:text-lg">
-              Tell us where you want to be. We&apos;ll build the brand, the website and the campaigns to
+              Tell us where you want to be. We&apos;ll build the brand, the website ando the campaigns to
               get you there.
             </p>
             <Link
@@ -89,7 +89,7 @@ export default function Process() {
           </div>
 
           {/* ------------------------- Image columns ------------------------- */}
-          <div className="relative h-[380px] overflow-hidden lg:h-auto">
+          <div className="relative h-[380px] overflow-hidden lg:h-auto px-10">
             <ScrollingColumns columns={COLUMNS} animate={ANIMATE} />
           </div>
         </div>

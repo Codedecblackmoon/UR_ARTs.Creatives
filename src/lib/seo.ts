@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://urarts.co.za";
 export const SITE_NAME = "UR ARTs Creatives";
-export const DEFAULT_TITLE = "UR ARTs Creatives — Bold Design Agency in Johannesburg";
+export const DEFAULT_TITLE = "UR ARTs Creatives — Bold Design Agency cented in creativity";
 export const DEFAULT_DESCRIPTION =
-  "Giving you a fighting chance. UR ARTs Creatives is a Johannesburg design agency specializing in web design & development, branding, SEO, paid ads, graphic design, and 3D modeling & animation.";
+  "Giving you a fighting chance. UR ARTs Creatives is a design agency specializing in web design & development, branding, SEO, paid ads, graphic design, and 3D modeling & animation.";
 export const OG_IMAGE_URL = "/og-image.png";
 
 export function buildPageMetadata({
