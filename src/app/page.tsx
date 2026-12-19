@@ -16,6 +16,7 @@ export const metadata: Metadata = buildPageMetadata({
 export default function HomePage() {
   return (
     <>
+      <meta name="google-site-verification" content="2kSCdKGy7-a4AEOBdTTvGo6ZRYu1RiMGDcafc_dTfVE" />
       <Hero />
       <WhoWeAre />
       <ServicesOverview />
