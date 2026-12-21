@@ -57,8 +57,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: "/URARTs.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/og-image.png", type: "image/png" }],
+    icon: [{ url: "/URARTs.svg", type: "image/svg+xml", sizes: "any" }],
+    shortcut: [{ url: "/URARTs.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/URARTs.svg", type: "image/svg+xml" }],
   },
   openGraph: {
     type: "website",
@@ -70,6 +71,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: OG_IMAGE_URL,
+        type: "image/webp",
         width: 1200,
         height: 630,
         alt: `${SITE_NAME} — Giving you a fighting chance`,

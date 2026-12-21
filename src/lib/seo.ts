@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-// import im from "../assets/r2.webp"
 
 export const SITE_URL = "https://urarts.co.za";
 export const SITE_NAME = "UR ARTs Creatives";
 export const DEFAULT_TITLE = "UR ARTs Creatives — Bold Design Agency cented in creativity";
 export const DEFAULT_DESCRIPTION =
   "Giving you a fighting chance. UR ARTs Creatives is a design agency specializing in web design & development, branding, SEO, paid ads, graphic design, and 3D modeling & animation.";
-export const OG_IMAGE_URL = "../assets/r2.webp";
+export const OG_IMAGE_URL = "/r2.webp";
 
 export function buildPageMetadata({
   title,
@@ -27,6 +26,7 @@ export function buildPageMetadata({
 }): Metadata {
   const canonicalUrl = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
   const fullTitle = exactTitle ? title : `${title} | ${SITE_NAME}`;
+  const isWebp = image.toLowerCase().endsWith(".webp");
 
   return {
     title: exactTitle ? { absolute: title } : title,
@@ -52,6 +52,7 @@ export function buildPageMetadata({
       images: [
         {
           url: image,
+          ...(isWebp ? { type: "image/webp" } : {}),
           width: 1200,
           height: 630,
           alt: `${SITE_NAME} — ${title}`,
