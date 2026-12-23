@@ -33,7 +33,6 @@ import tdZ from "@/assets/3d/z.png";
 import tdZZ from "@/assets/3d/zz.png";
 import tdZZZ from "@/assets/3d/zzz.png";
 import tdUrArts from "@/assets/urarts3d.png";
-import tdUrArts1 from "@/assets/urarts3d1.png";
 import td3D from "@/assets/3d.png";
 import td3Ds from "@/assets/3ds.png";
 import tdDrip from "@/assets/Dripping.png";
@@ -80,7 +79,6 @@ const MODELING_3D_SOURCES = toMosaicItems([
   { asset: tdZZ, alt: "3D Visual Artwork 2" },
   { asset: tdZZZ, alt: "3D Visual Artwork 3" },
   { asset: tdUrArts, alt: "UR ARTs 3D Identity" },
-  { asset: tdUrArts1, alt: "UR ARTs 3D Typography" },
   { asset: td3D, alt: "3D Product Render" },
   { asset: td3Ds, alt: "3D Concept Design" },
   { asset: tdDrip, alt: "3D Fluid Simulation 1" },

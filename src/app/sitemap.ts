@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/seo";
+import { OG_IMAGE_ABSOLUTE_URL, SITE_URL } from "@/lib/seo";
 import { SERVICES, WORK } from "@/lib/siteData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.8,
+    images: [OG_IMAGE_ABSOLUTE_URL],
   }));
 
   const workRoutes = WORK.map((w) => ({
@@ -30,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.8,
+    images: [OG_IMAGE_ABSOLUTE_URL],
   }));
 
   return [
@@ -38,6 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: r.changeFrequency,
       priority: r.priority,
+      images: [OG_IMAGE_ABSOLUTE_URL],
     })),
     ...serviceRoutes,
     ...workRoutes,

@@ -9,6 +9,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/og-image.png",
+        destination: "/r2.webp",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

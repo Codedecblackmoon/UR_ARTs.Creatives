@@ -6,6 +6,10 @@ export const DEFAULT_TITLE = "UR ARTs Creatives — Bold Design Agency cented in
 export const DEFAULT_DESCRIPTION =
   "Giving you a fighting chance. UR ARTs Creatives is a design agency specializing in web design & development, branding, SEO, paid ads, graphic design, and 3D modeling & animation.";
 export const OG_IMAGE_URL = "/r2.webp";
+export const OG_IMAGE_ABSOLUTE_URL = `${SITE_URL}${OG_IMAGE_URL}`;
+export const OG_IMAGE_WIDTH = 1200;
+export const OG_IMAGE_HEIGHT = 630;
+export const OG_IMAGE_TYPE = "image/webp";
 
 export function buildPageMetadata({
   title,
@@ -27,6 +31,8 @@ export function buildPageMetadata({
   const canonicalUrl = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
   const fullTitle = exactTitle ? title : `${title} | ${SITE_NAME}`;
   const isWebp = image.toLowerCase().endsWith(".webp");
+  const absoluteImageUrl = image.startsWith("http") ? image : `${SITE_URL}${image}`;
+  const imageAlt = exactTitle ? title : `${SITE_NAME} — ${title}`;
 
   return {
     title: exactTitle ? { absolute: title } : title,
@@ -52,10 +58,11 @@ export function buildPageMetadata({
       images: [
         {
           url: image,
-          ...(isWebp ? { type: "image/webp" } : {}),
-          width: 1200,
-          height: 630,
-          alt: `${SITE_NAME} — ${title}`,
+          secureUrl: absoluteImageUrl,
+          ...(isWebp ? { type: OG_IMAGE_TYPE } : {}),
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
+          alt: imageAlt,
         },
       ],
     },
@@ -63,7 +70,19 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [image],
+      images: [
+        {
+          url: image,
+          secureUrl: absoluteImageUrl,
+          ...(isWebp ? { type: OG_IMAGE_TYPE } : {}),
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
+          alt: imageAlt,
+        },
+      ],
+    },
+    other: {
+      thumbnail: absoluteImageUrl,
     },
   };
 }

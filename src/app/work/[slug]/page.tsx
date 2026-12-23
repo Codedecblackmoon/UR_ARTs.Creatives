@@ -34,7 +34,6 @@ export async function generateMetadata({
     title: `${project.title} — ${project.category} Case Study`,
     description: project.solution,
     path: `/work/${project.slug}`,
-    image: project.image,
     type: "article",
   });
 }

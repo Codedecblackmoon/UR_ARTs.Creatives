@@ -1,5 +1,4 @@
 import Image from "next/image";
-import urarts3dImage from "@/assets/urarts3d.png";
 import LogoCloudBlock from "@/components/ui/logo-cloud-3";
 
 export default function WhoWeAre() {
@@ -9,7 +8,14 @@ export default function WhoWeAre() {
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-8">
       <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="flex items-center gap-5">
-          <Image src={urarts3dImage} alt="UR Arts 3D" sizes="(max-width: 1024px) 100vw, 45vw" className="h-auto w-full" />
+          <Image
+            src="/r2.webp"
+            alt="UR ARTs Creatives — Bold Design Agency"
+            width={1200}
+            height={630}
+            sizes="(max-width: 1024px) 100vw, 45vw"
+            className="h-auto w-full rounded-2xl object-cover"
+          />
         </div>
         <div>
           <h2 className="text-primary font-display text-4xl font-extrabold uppercase leading-none lg:text-5xl pb-10">

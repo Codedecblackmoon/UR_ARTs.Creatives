@@ -9,7 +9,11 @@ import { Toaster } from "@/components/ui/toaster";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
+  OG_IMAGE_ABSOLUTE_URL,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_TYPE,
   OG_IMAGE_URL,
+  OG_IMAGE_WIDTH,
   SITE_NAME,
   SITE_URL,
 } from "@/lib/seo";
@@ -57,9 +61,14 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: "/URARTs.svg", type: "image/svg+xml", sizes: "any" }],
-    shortcut: [{ url: "/URARTs.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/URARTs.svg", type: "image/svg+xml" }],
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+      { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: [{ url: "/favicon.ico", type: "image/x-icon" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    other: [{ rel: "image_src", url: OG_IMAGE_ABSOLUTE_URL }],
   },
   openGraph: {
     type: "website",
@@ -71,9 +80,10 @@ export const metadata: Metadata = {
     images: [
       {
         url: OG_IMAGE_URL,
-        type: "image/webp",
-        width: 1200,
-        height: 630,
+        secureUrl: OG_IMAGE_ABSOLUTE_URL,
+        type: OG_IMAGE_TYPE,
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
         alt: `${SITE_NAME} — Giving you a fighting chance`,
       },
     ],
@@ -82,8 +92,53 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    images: [OG_IMAGE_URL],
+    images: [
+      {
+        url: OG_IMAGE_URL,
+        secureUrl: OG_IMAGE_ABSOLUTE_URL,
+        type: OG_IMAGE_TYPE,
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
+        alt: `${SITE_NAME} — Giving you a fighting chance`,
+      },
+    ],
   },
+  other: {
+    thumbnail: OG_IMAGE_ABSOLUTE_URL,
+  },
+};
+
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: OG_IMAGE_ABSOLUTE_URL,
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
+      },
+      image: {
+        "@type": "ImageObject",
+        url: OG_IMAGE_ABSOLUTE_URL,
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      image: OG_IMAGE_ABSOLUTE_URL,
+      thumbnailUrl: OG_IMAGE_ABSOLUTE_URL,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -97,6 +152,12 @@ export default function RootLayout({
       className={`${syne.variable} ${inter.variable} ${permanentMarker.variable}`}
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(siteJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <div className="flex min-h-screen flex-col bg-background">
           <SiteHeader />
           <MainShell>{children}</MainShell>
