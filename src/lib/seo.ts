@@ -5,7 +5,7 @@ export const SITE_NAME = "UR ARTs Creatives";
 export const DEFAULT_TITLE = "UR ARTs Creatives — Bold Design Agency cented in creativity";
 export const DEFAULT_DESCRIPTION =
   "Giving you a fighting chance. UR ARTs Creatives is a design agency specializing in web design & development, branding, SEO, paid ads, graphic design, and 3D modeling & animation.";
-export const OG_IMAGE_URL = "/r2.webp";
+export const OG_IMAGE_URL = "/urarts_icon.png";
 export const OG_IMAGE_ABSOLUTE_URL = `${SITE_URL}${OG_IMAGE_URL}`;
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;

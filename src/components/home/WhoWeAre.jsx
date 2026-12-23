@@ -9,7 +9,7 @@ export default function WhoWeAre() {
       <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="flex items-center gap-5">
           <Image
-            src="/r2.webp"
+            src="/urarts3d1.png"
             alt="UR ARTs Creatives — Bold Design Agency"
             width={1200}
             height={630}
